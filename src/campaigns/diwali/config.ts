@@ -16,7 +16,11 @@ function inDateWindow(now = new Date()) {
   return now >= start && now <= end;
 }
 
+/** Seasonal campaign is off. Set false and rebuild to revive env/date gating. */
+const DIWALI_CAMPAIGN_RETIRED = true;
+
 export function isDiwaliCampaignEnabled(now = new Date()) {
+  if (DIWALI_CAMPAIGN_RETIRED) return false;
   const explicit = parseFlag(import.meta.env.VITE_DIWALI_CAMPAIGN_ENABLED);
   if (explicit === false) return false;
   if (explicit === true) return true;

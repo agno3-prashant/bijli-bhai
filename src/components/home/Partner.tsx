@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Phone } from "lucide-react";
 
 import { TrackedLink, WhatsAppCta } from "@/components/cta/CtaLinks";
@@ -34,6 +35,11 @@ export function Partner() {
               Partner WhatsApp
             </WhatsAppCta>
           </div>
+          <p className="mt-4 text-sm">
+            <Link to="/electrician/login" className="font-semibold text-navy-800 hover:underline">
+              Electrician portal login
+            </Link>
+          </p>
         </div>
       </div>
     </Section>

@@ -44,6 +44,7 @@ export type ReviewDraft = {
   review_text: string;
   electrician_name?: string;
   feedback_tags: string[];
+  booking_id?: string | null;
 };
 
 const LOCAL_KEY = "bijlibhai_pending_reviews";
@@ -89,7 +90,13 @@ export async function submitReview(draft: ReviewDraft): Promise<void> {
   };
 
   if (isSupabaseConfigured) {
-    const { error } = await supabase.from("reviews").insert(row);
+    const payload = draft.booking_id ? { ...row, booking_id: draft.booking_id } : row;
+    const { error } = await supabase.from("reviews").insert(payload);
+    if (error && /booking_id/i.test(error.message) && draft.booking_id) {
+      const retry = await supabase.from("reviews").insert(row);
+      if (retry.error) throw retry.error;
+      return;
+    }
     if (error) throw error;
     return;
   }
@@ -98,6 +105,7 @@ export async function submitReview(draft: ReviewDraft): Promise<void> {
   const existing = JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]") as unknown[];
   existing.push({
     ...row,
+    booking_id: draft.booking_id ?? null,
     id: crypto.randomUUID(),
     created_at: new Date().toISOString(),
   });

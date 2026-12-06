@@ -10,9 +10,21 @@ import Confirmation from "./pages/Confirmation";
 import Review from "./pages/Review";
 import Reviews from "./pages/Reviews";
 import DiwaliLighting from "./pages/DiwaliLighting";
+import ElectricianLogin from "./pages/electrician/Login";
+import ElectricianApply from "./pages/electrician/Apply";
+import ElectricianDashboard from "./pages/electrician/Dashboard";
+import ElectricianProfile from "./pages/electrician/Profile";
+import AdminHome from "./pages/admin/AdminHome";
+import AdminLogin from "./pages/admin/Login";
+import CustomerLogin from "./pages/account/Login";
+import CustomerHome from "./pages/account/Home";
+import Book from "./pages/book/Book";
+import BookingStatus from "./pages/book/BookingStatus";
+import ElectricianJob from "./pages/electrician/Job";
 import NotFound from "./pages/NotFound";
 import { SeoLanding } from "./pages/SeoLanding";
 import { ScrollToTop } from "./components/layout/ScrollToTop";
+import { AuthProvider } from "./lib/auth";
 import { SEO_PAGES } from "./data/seoPages";
 
 const queryClient = new QueryClient();
@@ -28,6 +40,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter basename={routerBasename}>
+        <AuthProvider>
         <ScrollToTop />
         <Routes>
           <Route path="/" element={<Index />} />
@@ -45,8 +58,20 @@ const App = () => (
           <Route path="/reviews" element={<Reviews />} />
           <Route path="/review" element={<Review />} />
           <Route path="/diwali-lighting" element={<DiwaliLighting />} />
+          <Route path="/book" element={<Book />} />
+          <Route path="/booking/:reference" element={<BookingStatus />} />
+          <Route path="/account/login" element={<CustomerLogin />} />
+          <Route path="/account" element={<CustomerHome />} />
+          <Route path="/electrician/login" element={<ElectricianLogin />} />
+          <Route path="/electrician/apply" element={<ElectricianApply />} />
+          <Route path="/electrician/profile" element={<ElectricianProfile />} />
+          <Route path="/electrician/job/:reference" element={<ElectricianJob />} />
+          <Route path="/electrician" element={<ElectricianDashboard />} />
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin" element={<AdminHome />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

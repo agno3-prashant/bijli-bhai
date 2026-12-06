@@ -10,3 +10,5 @@ export type {
   UserRole,
 } from "./types";
 export { SKILL_SLUGS } from "./types";
+export type { ElectricianRecord, Profile } from "./auth/types";
+export { canGoOnline, SKILL_LABELS } from "./auth/types";

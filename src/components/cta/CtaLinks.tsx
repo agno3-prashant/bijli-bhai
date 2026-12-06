@@ -1,4 +1,5 @@
 import type { AnchorHTMLAttributes, ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { Phone } from "lucide-react";
 
 import {
@@ -63,6 +64,26 @@ const outlineCta =
 
 const whatsappCta =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 text-base font-semibold text-white shadow-[0_8px_24px_rgba(37,211,102,0.28)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#20bd5a] active:translate-y-0";
+
+export function BookCta({
+  className,
+  children = "Online book karein",
+  variant = "yellow",
+}: {
+  className?: string;
+  children?: ReactNode;
+  variant?: "yellow" | "outline";
+}) {
+  return (
+    <Link
+      to="/book"
+      onClick={() => trackCta({ event: "appointment_clicked", label: "Book electrician", href: "/book" })}
+      className={cn(variant === "outline" ? outlineCta : yellowCta, className)}
+    >
+      {children}
+    </Link>
+  );
+}
 
 export function CallCta({
   className,

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
+import { Navigate } from "react-router-dom";
 
 import { FestiveHomeVisual, GALLERY_SCENES } from "@/campaigns/diwali/FestiveHomeVisual";
-import { DIWALI_CAMPAIGN } from "@/campaigns/diwali/config";
+import { DIWALI_CAMPAIGN, isDiwaliCampaignEnabled } from "@/campaigns/diwali/config";
 import {
   DIWALI_FAQS,
   DIWALI_LIGHT_LABOUR,
@@ -85,6 +86,11 @@ function Choice({
 }
 
 export default function DiwaliLighting() {
+  if (!isDiwaliCampaignEnabled()) return <Navigate to="/" replace />;
+  return <DiwaliLightingCampaign />;
+}
+
+function DiwaliLightingCampaign() {
   const [property, setProperty] = useState<(typeof DIWALI_PROPERTIES)[number]>("Home");
   const [service, setService] = useState<(typeof DIWALI_SERVICES)[number]["title"]>(
     DIWALI_SERVICES[0].title,

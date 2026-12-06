@@ -2,7 +2,7 @@ import { Home, ShieldCheck, Sparkles, Wallet } from "lucide-react";
 
 import { isDiwaliCampaignEnabled } from "@/campaigns/diwali/config";
 import { AppointmentForm } from "@/components/home/AppointmentForm";
-import { CallCta, WhatsAppCta } from "@/components/cta/CtaLinks";
+import { BookCta, CallCta, WhatsAppCta } from "@/components/cta/CtaLinks";
 
 const CHIPS = [
   { icon: Sparkles, label: "Local Electricians" },
@@ -54,9 +54,12 @@ export function Hero() {
             ))}
           </ul>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <CallCta className="w-full sm:w-auto" />
             <WhatsAppCta className="w-full sm:w-auto" />
+            <BookCta variant="outline" className="w-full sm:w-auto">
+              Online book
+            </BookCta>
           </div>
         </div>
 

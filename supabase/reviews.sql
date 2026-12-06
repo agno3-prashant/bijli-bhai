@@ -16,6 +16,8 @@ create table if not exists public.reviews (
   published_at timestamptz
 );
 
+alter table public.reviews add column if not exists booking_id text;
+
 alter table public.reviews enable row level security;
 
 drop policy if exists "public_read_approved_reviews" on public.reviews;

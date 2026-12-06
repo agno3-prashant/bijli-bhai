@@ -1,5 +1,5 @@
 import { type FormEvent, useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { CheckCircle2, ShieldCheck, Star } from "lucide-react";
 
 import { CallCta, WhatsAppCta } from "@/components/cta/CtaLinks";
@@ -32,6 +32,8 @@ export default function Review() {
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
   const firstErrorRef = useRef<HTMLDivElement>(null);
+  const [params] = useSearchParams();
+  const bookingRef = params.get("booking");
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -94,6 +96,7 @@ export default function Review() {
         review_text: reviewText,
         electrician_name: electrician,
         feedback_tags: tags,
+        booking_id: bookingRef,
       });
       trackCta({ event: "review_submitted", label: service });
       setDone(true);

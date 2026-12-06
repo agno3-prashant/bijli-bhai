@@ -1,5 +1,5 @@
 import { isDiwaliCampaignEnabled } from "@/campaigns/diwali/config";
-import { CallCta, WhatsAppCta } from "@/components/cta/CtaLinks";
+import { BookCta, CallCta, WhatsAppCta } from "@/components/cta/CtaLinks";
 import { CALL_NUMBERS, EMAIL, EMAIL_HREF, trackCta } from "@/lib/contact";
 
 export function FinalCta() {
@@ -37,9 +37,12 @@ export function FinalCta() {
             {EMAIL}
           </a>
         </p>
-        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
           <CallCta className="w-full sm:w-auto" />
           <WhatsAppCta className="w-full sm:w-auto" />
+          <BookCta variant="outline" className="w-full sm:w-auto">
+            Online book
+          </BookCta>
         </div>
       </div>
     </section>
