@@ -18,7 +18,7 @@ import {
   marketplaceSignOut,
   subscribeMarketplace,
 } from "@/services/marketplace";
-import { localProfile } from "@/services/marketplace/localStore";
+import { localElectrician, localProfile } from "@/services/marketplace/localStore";
 
 type AuthContextValue = {
   ready: boolean;
@@ -54,12 +54,14 @@ function localSession(): Session | null {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(isLocalMarketplace() || !isSupabaseConfigured);
   const [session, setSession] = useState<Session | null>(isLocalMarketplace() ? localSession() : null);
-  const [profile, setProfile] = useState<Profile | null>(null);
-  const [electrician, setElectrician] = useState<ElectricianRecord | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(isLocalMarketplace() ? localProfile() : null);
+  const [electrician, setElectrician] = useState<ElectricianRecord | null>(
+    isLocalMarketplace() ? localElectrician() : null,
+  );
 
   const hydrate = useCallback(async (next: Session | null) => {
-    setSession(next);
     if (!next?.user) {
+      setSession(null);
       setProfile(null);
       setElectrician(null);
       return;
@@ -70,6 +72,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     ]);
     setProfile(nextProfile);
     setElectrician(nextElectrician);
+    setSession(next);
   }, []);
 
   useEffect(() => {

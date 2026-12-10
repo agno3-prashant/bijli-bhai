@@ -8,6 +8,7 @@ import {
   formatReviewDate,
   listApprovedReviews,
   publicCustomerName,
+  subscribeReviews,
   type PublicReview,
 } from "@/lib/reviews";
 
@@ -15,9 +16,13 @@ export function ReviewsTeaser() {
   const [reviews, setReviews] = useState<PublicReview[] | null>(null);
 
   useEffect(() => {
-    listApprovedReviews()
-      .then((items) => setReviews(items.slice(0, 6)))
-      .catch(() => setReviews([]));
+    const load = () => {
+      listApprovedReviews()
+        .then((items) => setReviews(items.slice(0, 6)))
+        .catch(() => setReviews([]));
+    };
+    load();
+    return subscribeReviews(load);
   }, []);
 
   return (

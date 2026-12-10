@@ -5,7 +5,8 @@ import { PortalShell } from "@/components/electrician/PortalShell";
 import { useAuth } from "@/lib/auth";
 
 export default function CustomerLogin() {
-  const { session, profile } = useAuth();
+  const { ready, session, profile } = useAuth();
+  if (!ready || (session && !profile)) return null;
   if (session && profile?.role === "admin") return <Navigate to="/admin" replace />;
   if (session && profile?.role === "electrician") return <Navigate to="/electrician" replace />;
   if (session) return <Navigate to="/account" replace />;

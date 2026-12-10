@@ -72,6 +72,7 @@ function seed(): LocalState {
   const electricianUserId = "local-user-electrician";
   const adminId = "local-user-admin";
   const electricianId = "local-electrician-1";
+  const applicantId = "local-electrician-applicant";
   const customerRowId = "local-customer-1";
   return {
     users: [
@@ -100,11 +101,34 @@ function seed(): LocalState {
         average_rating: null,
         completed_jobs_count: 0,
       },
+      {
+        id: applicantId,
+        user_id: "local-user-applicant",
+        display_name: "Amit Applicant",
+        phone: "9000000001",
+        profile_photo: null,
+        city: "Unnao",
+        locality: "Civil Lines",
+        latitude: null,
+        longitude: null,
+        service_radius_km: 6,
+        years_experience: 3,
+        verification_status: "APPLIED",
+        active: false,
+        availability_status: "OFFLINE",
+        current_job_id: null,
+        average_rating: null,
+        completed_jobs_count: 0,
+      },
     ],
     skills: [
-      "switch-socket", "fan", "light", "mcb-db", "wiring", "inverter", "inspection", "emergency",
-    ].map((skill_slug) => ({ electrician_id: electricianId, skill_slug })),
-    areas: ["Kanpur", "Shuklaganj", "Unnao"].map((area_name) => ({ electrician_id: electricianId, area_name })),
+      ..."switch-socket,fan,light,mcb-db,wiring,inverter,inspection,emergency".split(",").map((skill_slug) => ({ electrician_id: electricianId, skill_slug })),
+      { electrician_id: applicantId, skill_slug: "fan" },
+    ],
+    areas: [
+      ..."Kanpur,Shuklaganj,Unnao".split(",").map((area_name) => ({ electrician_id: electricianId, area_name })),
+      { electrician_id: applicantId, area_name: "Unnao" },
+    ],
     bookings: [],
     offers: [],
     assignments: [],

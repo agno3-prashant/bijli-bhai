@@ -7,6 +7,7 @@ import {
   formatReviewDate,
   listApprovedReviews,
   publicCustomerName,
+  subscribeReviews,
   type PublicReview,
 } from "@/lib/reviews";
 import { trackCta } from "@/lib/contact";
@@ -70,10 +71,15 @@ export default function Reviews() {
       "content",
       "Real BijliBhai customer reviews from Kanpur, Shuklaganj and Unnao. Only approved service experiences are shown.",
     );
-    listApprovedReviews()
-      .then(setReviews)
-      .catch(() => setReviews([]));
+    const load = () => {
+      listApprovedReviews()
+        .then(setReviews)
+        .catch(() => setReviews([]));
+    };
+    load();
+    const unsubscribe = subscribeReviews(load);
     return () => {
+      unsubscribe();
       document.title = previousTitle;
       meta?.setAttribute("content", previousDescription);
     };
