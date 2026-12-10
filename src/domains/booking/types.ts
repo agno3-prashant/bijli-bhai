@@ -108,3 +108,13 @@ export function mapServiceSkill(slug: string) {
   if (slug === "diwali-lights") return "light";
   return slug;
 }
+
+export type AppNotice = {
+  id: string;
+  kind: "booking_update" | "job_offer" | "electrician_applied";
+  title: string;
+  body: string;
+  href: string | null;
+  read_at: string | null;
+  created_at: string;
+};

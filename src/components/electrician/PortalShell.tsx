@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 
 import { Logo } from "@/components/brand/Logo";
+import { Notices } from "@/components/portal/Notices";
 import { useAuth } from "@/lib/auth";
 import { CALL_HREF, DEFAULT_WHATSAPP_HREF } from "@/lib/contact";
 import { isLocalMarketplace } from "@/services/marketplace";
@@ -72,6 +73,7 @@ export function PortalShell({
           <div className="flex items-center gap-2 text-sm">
             {session ? (
               <>
+                {isLogin ? null : <Notices />}
                 {profile?.role === "customer" ? (
                   <Link to="/account" className="rounded-lg px-2 py-1 text-white/80 hover:bg-white/10">
                     My bookings
