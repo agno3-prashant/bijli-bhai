@@ -1,80 +1,52 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
-import Privacy from "./pages/Privacy";
-import Terms from "./pages/Terms";
-import Confirmation from "./pages/Confirmation";
-import Review from "./pages/Review";
-import Reviews from "./pages/Reviews";
-import DiwaliLighting from "./pages/DiwaliLighting";
-import ElectricianLogin from "./pages/electrician/Login";
-import ElectricianApply from "./pages/electrician/Apply";
-import ElectricianDashboard from "./pages/electrician/Dashboard";
-import ElectricianProfile from "./pages/electrician/Profile";
-import AdminHome from "./pages/admin/AdminHome";
-import AdminLogin from "./pages/admin/Login";
-import CustomerLogin from "./pages/account/Login";
-import CustomerHome from "./pages/account/Home";
-import Book from "./pages/book/Book";
-import BookingStatus from "./pages/book/BookingStatus";
-import ElectricianJob from "./pages/electrician/Job";
-import NotFound from "./pages/NotFound";
-import { SeoLanding } from "./pages/SeoLanding";
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ScrollToTop } from "./components/layout/ScrollToTop";
-import { AuthProvider } from "./lib/auth";
-import { SEO_PAGES } from "./data/seoPages";
+import { LanguageProvider } from "./lib/i18n";
+import HomePage from "./pages/solar/HomePage";
 
-const queryClient = new QueryClient();
+const ProductsPage = lazy(() => import("./pages/solar/CatalogPages").then((m) => ({ default: m.ProductsPage })));
+const ProductPage = lazy(() => import("./pages/solar/CatalogPages").then((m) => ({ default: m.ProductPage })));
+const SolutionsPage = lazy(() => import("./pages/solar/CatalogPages").then((m) => ({ default: m.SolutionsPage })));
+const SolutionPage = lazy(() => import("./pages/solar/CatalogPages").then((m) => ({ default: m.SolutionPage })));
+const AboutPage = lazy(() => import("./pages/solar/InfoPages").then((m) => ({ default: m.AboutPage })));
+const CalculatorPage = lazy(() => import("./pages/solar/InfoPages").then((m) => ({ default: m.CalculatorPage })));
+const ContactPage = lazy(() => import("./pages/solar/InfoPages").then((m) => ({ default: m.ContactPage })));
+const FaqPage = lazy(() => import("./pages/solar/InfoPages").then((m) => ({ default: m.FaqPage })));
+const InsurancePage = lazy(() => import("./pages/solar/InfoPages").then((m) => ({ default: m.InsurancePage })));
+const PrivacyPage = lazy(() => import("./pages/solar/InfoPages").then((m) => ({ default: m.PrivacyPage })));
+const ProjectsPage = lazy(() => import("./pages/solar/InfoPages").then((m) => ({ default: m.ProjectsPage })));
+const SubsidyPage = lazy(() => import("./pages/solar/InfoPages").then((m) => ({ default: m.SubsidyPage })));
+const TermsPage = lazy(() => import("./pages/solar/InfoPages").then((m) => ({ default: m.TermsPage })));
+const NotFoundPage = lazy(() => import("./pages/solar/InfoPages").then((m) => ({ default: m.NotFoundPage })));
 
 const routerBasename =
-  import.meta.env.BASE_URL === "/"
-    ? undefined
-    : import.meta.env.BASE_URL.replace(/\/$/, "");
+  import.meta.env.BASE_URL === "/" ? undefined : import.meta.env.BASE_URL.replace(/\/$/, "");
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter basename={routerBasename}>
-        <AuthProvider>
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {SEO_PAGES.map((page) => (
-            <Route
-              key={page.path}
-              path={page.path}
-              element={<SeoLanding page={page} />}
-            />
-          ))}
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="/terms" element={<Terms />} />
-          <Route path="/confirmation" element={<Confirmation />} />
-          <Route path="/thank-you" element={<Confirmation />} />
-          <Route path="/reviews" element={<Reviews />} />
-          <Route path="/review" element={<Review />} />
-          <Route path="/diwali-lighting" element={<DiwaliLighting />} />
-          <Route path="/book" element={<Book />} />
-          <Route path="/booking/:reference" element={<BookingStatus />} />
-          <Route path="/account/login" element={<CustomerLogin />} />
-          <Route path="/account" element={<CustomerHome />} />
-          <Route path="/electrician/login" element={<ElectricianLogin />} />
-          <Route path="/electrician/apply" element={<ElectricianApply />} />
-          <Route path="/electrician/profile" element={<ElectricianProfile />} />
-          <Route path="/electrician/job/:reference" element={<ElectricianJob />} />
-          <Route path="/electrician" element={<ElectricianDashboard />} />
-          <Route path="/admin/login" element={<AdminLogin />} />
-          <Route path="/admin" element={<AdminHome />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-        </AuthProvider>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <LanguageProvider>
+    <BrowserRouter basename={routerBasename}>
+      <ScrollToTop />
+      <Suspense fallback={<p className="px-4 py-16 font-sans text-sm text-[#14251C]">Loading…</p>}>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/products" element={<ProductsPage />} />
+        <Route path="/products/:slug" element={<ProductPage />} />
+        <Route path="/solar-solutions" element={<SolutionsPage />} />
+        <Route path="/solar-solutions/:slug" element={<SolutionPage />} />
+        <Route path="/solar-calculator" element={<CalculatorPage />} />
+        <Route path="/solar-subsidy" element={<SubsidyPage />} />
+        <Route path="/solar-insurance" element={<InsurancePage />} />
+        <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/faq" element={<FaqPage />} />
+        <Route path="/privacy-policy" element={<PrivacyPage />} />
+        <Route path="/terms-and-conditions" element={<TermsPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+      </Suspense>
+    </BrowserRouter>
+  </LanguageProvider>
 );
 
 export default App;

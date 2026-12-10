@@ -228,6 +228,38 @@
   }
 }
 
+.solar-root {
+  color: #14251c;
+  background: #f6faf7;
+}
+
+.solar-root .font-hind,
+.solar-root h1,
+.solar-root h2,
+.solar-root h3 {
+  letter-spacing: 0;
+}
+
+.bg-panel-grid {
+  background-image:
+    linear-gradient(rgba(8, 127, 35, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(8, 127, 35, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.hero-ken {
+  animation: hero-ken 28s ease-out forwards;
+}
+
+@keyframes hero-ken {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
