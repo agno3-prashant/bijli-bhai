@@ -4,11 +4,6 @@ export const CALL_NUMBERS = [
     display: "+91 9335641377",
     href: "tel:+919335641377",
   },
-  {
-    e164: "+919565610183",
-    display: "+91 9565610183",
-    href: "tel:+919565610183",
-  },
 ] as const;
 
 export const PHONE_E164 = CALL_NUMBERS[0].e164;
@@ -18,8 +13,8 @@ export const CALL_HREF = CALL_NUMBERS[0].href;
 export const EMAIL = "support.bijlibhai@gmail.com";
 export const EMAIL_HREF = `mailto:${EMAIL}`;
 
-export const WHATSAPP_NUMBER = "919565610183";
-export const WHATSAPP_DISPLAY = "+91 9565610183";
+export const WHATSAPP_NUMBER = "919335641377";
+export const WHATSAPP_DISPLAY = "+91 9335641377";
 
 export const DEFAULT_WHATSAPP_TEXT = `Namaste BijliBhai, mujhe electrician service chahiye.
 
@@ -29,6 +24,41 @@ Preferred Time:`;
 
 export function whatsappHref(text: string = DEFAULT_WHATSAPP_TEXT) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}
+
+export function visitRequestMessage({
+  name,
+  mobile,
+  area,
+  address,
+  problem,
+}: {
+  name?: string;
+  mobile: string;
+  area?: string;
+  address?: string;
+  problem?: string;
+}) {
+  return `Namaste BijliBhai, appointment book karna hai. Mera number +91 ${mobile} hai.
+
+Name: ${name?.trim() || "—"}
+Location: ${area?.trim() || "—"}
+Address: ${address?.trim() || "—"}
+Problem: ${problem?.trim() || "—"}
+Preferred Time:`;
+}
+
+/** Open WhatsApp from a click. A real link is more reliable than window.open on mobile. */
+export function openWhatsApp(text?: string) {
+  const href = whatsappHref(text);
+  const link = document.createElement("a");
+  link.href = href;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  return href;
 }
 
 export const DEFAULT_WHATSAPP_HREF = whatsappHref();

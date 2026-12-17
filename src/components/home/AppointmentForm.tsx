@@ -1,10 +1,9 @@
 import { type FormEvent, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 
 import { isDiwaliCampaignEnabled } from "@/campaigns/diwali/config";
 import { diwaliBookingMessage } from "@/campaigns/diwali/messages";
-import { trackCta, whatsappHref } from "@/lib/contact";
+import { openWhatsApp, trackCta, visitRequestMessage } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 
 const AREAS = ["Kanpur", "Shuklaganj", "Unnao", "Other"] as const;
@@ -47,17 +46,22 @@ function Pill({
 }
 
 export function AppointmentForm({ className }: { className?: string }) {
-  const navigate = useNavigate();
   const [mobile, setMobile] = useState("");
+  const [address, setAddress] = useState("");
   const [area, setArea] = useState<(typeof AREAS)[number]>("Kanpur");
   const [issue, setIssue] = useState<(typeof ISSUES)[number]>("Switch");
   const [error, setError] = useState("");
+  const [whatsappLink, setWhatsappLink] = useState("");
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const number = digitsOnly(mobile);
     if (!isValidMobile(number)) {
       setError("Enter a valid 10-digit mobile number.");
+      return;
+    }
+    if (address.trim().length < 3) {
+      setError("Address likhein, taaki electrician location samajh sake.");
       return;
     }
 
@@ -67,31 +71,31 @@ export function AppointmentForm({ className }: { className?: string }) {
       ? `${diwaliBookingMessage({
           property: "",
           service: "Diwali lighting",
-          location: area,
+          location: `${area}, ${address.trim()}`,
         })}
 
 Mobile: +91 ${number}`
-      : `Namaste BijliBhai, appointment book karna hai. Mera number +91 ${number} hai.
-
-Location: ${area}
-Problem: ${issue}
-Preferred Time:`;
+      : visitRequestMessage({
+          mobile: number,
+          area,
+          address,
+          problem: issue,
+        });
 
     trackCta({
       event: "appointment_clicked",
       label: `Book appointment ${area}`,
-      href: "/confirmation",
+      href: "whatsapp",
     });
     if (isDiwali) {
       trackCta({
         event: "diwali_booking_started",
         label: `Hero appointment ${area}`,
-        href: "/confirmation",
+        href: "whatsapp",
       });
     }
 
-    window.open(whatsappHref(message), "_blank", "noopener,noreferrer");
-    navigate("/confirmation");
+    setWhatsappLink(openWhatsApp(message));
   }
 
   return (
@@ -149,6 +153,20 @@ Preferred Time:`;
           </p>
         ) : null}
 
+        <label className="mt-5 block text-sm font-semibold text-white/85">
+          Address
+          <input
+            value={address}
+            onChange={(e) => {
+              setAddress(e.target.value.slice(0, 160));
+              if (error) setError("");
+            }}
+            placeholder="House / street, locality"
+            autoComplete="street-address"
+            className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-navy-950/70 px-3 text-base text-white outline-none placeholder:text-white/30 focus:border-yellow/50"
+          />
+        </label>
+
         <fieldset className="mt-5">
           <legend className="text-sm font-semibold text-white/85">Area</legend>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -185,9 +203,19 @@ Preferred Time:`;
           type="submit"
           className="mt-7 inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-2xl bg-yellow text-base font-bold text-navy-950 shadow-[0_12px_30px_rgba(255,214,0,0.35)] transition hover:-translate-y-0.5 hover:bg-yellow-400"
         >
-          Confirm appointment
+          WhatsApp par bhejein
           <ArrowRight className="h-4 w-4" />
         </button>
+        {whatsappLink ? (
+          <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 block text-center text-sm font-semibold text-yellow underline"
+          >
+            WhatsApp nahi khula? Message yahan se kholein
+          </a>
+        ) : null}
 
         <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-white/45">
           <ShieldCheck className="h-3.5 w-3.5 text-yellow" />
