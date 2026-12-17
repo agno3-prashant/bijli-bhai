@@ -1,84 +1,89 @@
-# Mamta Green Infra Energy
+# BijliBhai
 
-Hindi-first website for a Kanpur solar company: rooftop solar, inverters, batteries, a savings calculator, and WhatsApp enquiries.
+**Bijli ka kaam? Bhai ko bulao.**
 
-The public site is a demonstration. Search engines are asked not to index it until the client approves a launch. See `CLIENT-VERIFICATION.md` before going live.
+BijliBhai is a local electrician home-service brand for **Kanpur, Shuklaganj and Unnao**, Uttar Pradesh. We help households get a trusted local electrician at the door for everyday electrical work — without an app, login, or complicated booking flow.
 
-## Run locally
+Customers simply **call or WhatsApp**. That is the booking system for this launch.
 
-```bash
-pnpm install
-pnpm dev
+---
+
+## What we do
+
+BijliBhai coordinates doorstep electrician service for homes:
+
+- Switch and socket repair / fitting
+- Fan installation and repair
+- Light installation
+- MCB, fuse, and DB work
+- Wiring and new power points
+- Inverter connection and check
+- Electrical inspection / visit
+- Urgent electrical help (sparking, burning smell, sudden power issues)
+
+We show **starting labour prices** on the website. Parts and material are usually extra. Expected labour and material cost is shared with the customer **before work starts**.
+
+We do not claim guaranteed arrival times, police verification, or city-wide coverage.
+
+---
+
+## Where we serve
+
+**Primary**
+
+1. Kanpur
+2. Shuklaganj
+3. Unnao
+4. Nearby areas (including Gangaghat)
+5. Shuklaganj localities such as **Rishi Nagar, Subhash Nagar, Kanchan Nagar**
+
+Always confirm the exact area on call or WhatsApp. Availability depends on electrician and distance.
+
+---
+
+## How it works
+
+1. Customer calls or WhatsApps the electrical problem.
+2. A local electrician is coordinated for that area, if available.
+3. Labour and expected cost are made clear before work begins.
+
+**Call**
+
+- +91 9335641377
+- +91 9565610183
+
+**WhatsApp:** +91 9565610183  
+**Email:** support.bijlibhai@gmail.com
+
+---
+
+## Google Business Profile description
+
+Paste this into Google Business Profile → Business information → Description  
+(Search, Maps, and other Google services). Limit is 750 characters.
+
+```
+BijliBhai is a local electrician home service for Kanpur, Shuklaganj and Unnao, Uttar Pradesh. We coordinate doorstep electrical work for homes: switch and socket repair, fan installation, light fitting, MCB/fuse/DB issues, wiring and new power points, inverter connection, inspection visits, and urgent electrical help.
+
+Customers book by phone call or WhatsApp. Starting labour prices are shared upfront. Parts and material may be extra. Expected cost is discussed before work starts.
+
+Primary service areas: Kanpur, Shuklaganj, Unnao, Gangaghat, and nearby residential areas including Rishi Nagar, Subhash Nagar, and Kanchan Nagar. Confirm your area by call or WhatsApp.
+
+Bijli ka kaam? Bhai ko bulao.
 ```
 
-Vite serves the site at [http://127.0.0.1:8080](http://127.0.0.1:8080).
+**Google profile tips**
 
-```bash
-pnpm build
-pnpm preview
-```
+- Category: Electrician
+- Service area business (if you do not have a public shop/office)
+- Primary location: Kanpur, Shuklaganj and Unnao, Uttar Pradesh
+- Add the two phone numbers and WhatsApp number in the profile phone fields
+- Do not add fake reviews, ratings, or a fake street office address
 
-## Deploy the demonstration
+---
 
-The app is a static Vite build (`dist/`). It does not need an API key, database, or paid service.
+## This website
 
-**Vercel:** import the repository, framework preset Vite, output `dist`. No environment variables are required for this demo.
+This repository is the first public website for BijliBhai. It is a conversion site: visitors understand the service and contact BijliBhai by call or WhatsApp.
 
-**Netlify:** build command `pnpm build`, publish directory `dist`. `netlify.toml` is already in the repo.
-
-Before a public launch:
-
-1. Set `siteUrl` in `src/config/business.ts` to the real domain, with no trailing slash.
-2. Set `allowIndexing` to `true` only after the client agrees.
-3. Replace `https://REPLACE-WITH-DOMAIN` in `public/sitemap.xml` and `public/robots.txt`, and remove the `Disallow: /` rule.
-4. Confirm every item in `CLIENT-VERIFICATION.md`.
-
-## Where to change business details
-
-| What | File |
-| --- | --- |
-| Phones, address, WhatsApp number, default message, promo banner, indexing | `src/config/business.ts` |
-| Calculator assumptions (tariff, generation, roof area, illustrative ₹/kW) | `src/config/assumptions.ts` |
-| Hindi and English copy | `src/content/` |
-
-`whatsappE164` is separate from the calling number. The demo uses `918707066820` for both until the client confirms which SIM has WhatsApp.
-
-The promo banner stays off (`promo.enabled: false`). Turn it on only with a real campaign message. Do not invent a discount.
-
-## What the site does
-
-- Hindi / Hinglish by default, with an English toggle stored in the browser
-- Homepage, product and solution pages, savings calculator, EMI planner, subsidy, insurance, projects, quiz, sample testimonials, FAQ, contact, privacy, and terms
-- Owner demo at [http://127.0.0.1:8080/business-demo](http://127.0.0.1:8080/business-demo) — sample CRM, surveys, quotations, and packages. Data stays in the browser
-- Solar Mitra: prepared answers, not a live person and not an AI chat
-- WhatsApp opens only after a preview, so a rehearsal does not message the client by accident. Nothing is stored on a server
-- Three Kanpur rooftop photographs, with house numbers and GPS stamps removed from the public copies
-
-Original client files, including the GPS stamps, are in `client-assets/` and are not served by Vite.
-
-## Photographs
-
-Public project photos are the client’s own Kanpur roofs. A few Unsplash images are used only as labelled illustrations, never as company projects:
-
-- `photo-1509391366360-2e959784a276`
-- `photo-1521618755572-156ae0cdd74d`
-- `photo-1559302504-64aae6ca6b6d`
-- `photo-1613665813446-82a78c468a1d`
-
-## Sales pack
-
-Indicative packages, with ₹50,000 of discount room already inside each figure, are in `demo/PRICING-CONFIG.md` and `src/config/pricing.ts`. Show the client ₹84,999, ₹1,19,999 and ₹1,74,999. Do not mention the headroom.
-
-| File | What it is |
-| --- | --- |
-| `demo/presentations/Mamta-Green-Infra-Energy-Digital-Growth-Proposal.pptx` | Editable 32-slide deck |
-| `demo/presentations/Mamta-Green-Infra-Energy-Digital-Growth-Proposal.pdf` | Same story as a PDF |
-| `demo/brochures/Mamta-Green-Infra-Energy-Digital-Solutions-Brochure.pdf` | 8-page leave-behind |
-| `demo/proposals/Commercial-Proposal-Editable.docx` | Editable quotation |
-| `demo/proposals/Commercial-Proposal.pdf` | Proposal to send |
-| `demo/PRESENTER-SCRIPT.md` | What to say on each slide |
-| `demo/DEMO-GUIDE.md` | 10–15 minute website walkthrough |
-
-## Preview images
-
-Desktop and phone screenshots from the local demo are in `docs/preview/`.
+It is not a marketplace, booking database, or payment app.

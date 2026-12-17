@@ -7,7 +7,6 @@ import type {
 } from "@/domains/types";
 import type { ApplyElectricianInput, ElectricianRecord, Profile } from "@/domains/auth/types";
 import type {
-  AppNotice,
   AssignedElectricianPublic,
   BookingOffer,
   BookingRecord,
@@ -16,7 +15,7 @@ import type {
   QuoteInput,
   QuoteRecord,
 } from "@/domains/booking/types";
-import { BOOKING_STATUS_LABEL, mapServiceSkill } from "@/domains/booking/types";
+import { mapServiceSkill } from "@/domains/booking/types";
 
 const KEY = "bijlibhai_marketplace_v1";
 const SESSION_KEY = "bijlibhai_local_session";
@@ -54,7 +53,6 @@ type LocalState = {
   }>;
   quotes: QuoteRecord[];
   history: Array<{ booking_id: string; from_status: string | null; to_status: string; reason?: string }>;
-  notices: Array<AppNotice & { user_id: string; booking_id: string | null }>;
 };
 
 function uid() {
@@ -136,19 +134,6 @@ function seed(): LocalState {
     assignments: [],
     quotes: [],
     history: [],
-    notices: [
-      {
-        id: "local-notice-applicant",
-        user_id: adminId,
-        booking_id: null,
-        kind: "electrician_applied",
-        title: "Naya electrician",
-        body: "Amit Applicant ne apply kiya.",
-        href: "/admin",
-        read_at: null,
-        created_at: new Date().toISOString(),
-      },
-    ],
   };
 }
 
@@ -161,9 +146,7 @@ function read(): LocalState {
     return next;
   }
   try {
-    const state = JSON.parse(raw) as LocalState;
-    if (!Array.isArray(state.notices)) state.notices = [];
-    return state;
+    return JSON.parse(raw) as LocalState;
   } catch {
     const next = seed();
     localStorage.setItem(KEY, JSON.stringify(next));
@@ -285,15 +268,6 @@ export function localApplyElectrician(input: ApplyElectricianInput) {
   state.areas = state.areas.filter((item) => item.electrician_id !== row.id);
   input.skills.forEach((skill_slug) => state.skills.push({ electrician_id: row.id, skill_slug }));
   input.areas.forEach((area_name) => state.areas.push({ electrician_id: row.id, area_name }));
-  if (row.verification_status === "APPLIED") {
-    notifyAdmins(state, {
-      kind: "electrician_applied",
-      title: "Naya electrician",
-      body: `${row.display_name} ne apply kiya.`,
-      href: "/admin",
-      booking_id: null,
-    });
-  }
   write(state);
 }
 
@@ -333,52 +307,10 @@ function reference() {
   return `BB-${token}`;
 }
 
-const CUSTOMER_NOTICE_STATUSES = new Set<BookingRecord["status"]>([
-  "ASSIGNED",
-  "QUOTE_PENDING",
-  "COMPLETED",
-  "CANCELLED",
-  "NO_ELECTRICIAN_FOUND",
-]);
-
-function pushNotice(
-  state: LocalState,
-  notice: Omit<LocalState["notices"][number], "id" | "read_at" | "created_at">,
-) {
-  state.notices.unshift({
-    ...notice,
-    id: uid(),
-    read_at: null,
-    created_at: nowIso(),
-  });
-  state.notices = state.notices.slice(0, 80);
-}
-
-function notifyAdmins(
-  state: LocalState,
-  notice: Omit<LocalState["notices"][number], "id" | "user_id" | "read_at" | "created_at">,
-) {
-  state.users
-    .filter((user) => user.role === "admin")
-    .forEach((user) => pushNotice(state, { ...notice, user_id: user.id }));
-}
-
 function setStatus(state: LocalState, booking: BookingRecord, to: BookingRecord["status"], reason?: string) {
-  const from = booking.status;
-  state.history.push({ booking_id: booking.id, from_status: from, to_status: to, reason });
+  state.history.push({ booking_id: booking.id, from_status: booking.status, to_status: to, reason });
   booking.status = to;
   booking.updated_at = nowIso();
-  if (from === to || !CUSTOMER_NOTICE_STATUSES.has(to)) return;
-  const customer = state.customers.find((item) => item.id === booking.customer_id);
-  if (!customer?.user_id) return;
-  pushNotice(state, {
-    user_id: customer.user_id,
-    booking_id: booking.id,
-    kind: "booking_update",
-    title: booking.reference,
-    body: BOOKING_STATUS_LABEL[to],
-    href: `/booking/${booking.reference}`,
-  });
 }
 
 function eligible(state: LocalState, booking: BookingRecord) {
@@ -422,14 +354,6 @@ function dispatch(state: LocalState, booking: BookingRecord) {
       decline_reason: null,
       rank_score: 1,
       distance_km: row.city === booking.city ? 3.2 : 7.4,
-    });
-    pushNotice(state, {
-      user_id: row.user_id,
-      booking_id: booking.id,
-      kind: "job_offer",
-      title: "Nayi job",
-      body: [booking.locality, booking.city].filter(Boolean).join(", ") || booking.service_slug,
-      href: "/electrician",
     });
   });
   setStatus(state, booking, "OFFERED");
@@ -903,34 +827,6 @@ export function localListAssignedJobs() {
       };
     })
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
-}
-
-export function localListNotices(): AppNotice[] {
-  const session = getLocalSession();
-  if (!session) return [];
-  return read()
-    .notices.filter((item) => item.user_id === session.userId)
-    .sort((a, b) => b.created_at.localeCompare(a.created_at))
-    .slice(0, 20)
-    .map((item) => ({
-      id: item.id,
-      kind: item.kind,
-      title: item.title,
-      body: item.body,
-      href: item.href,
-      read_at: item.read_at,
-      created_at: item.created_at,
-    }));
-}
-
-export function localMarkNoticeRead(id: string) {
-  const session = getLocalSession();
-  if (!session) return;
-  const state = read();
-  const notice = state.notices.find((item) => item.id === id && item.user_id === session.userId);
-  if (!notice || notice.read_at) return;
-  notice.read_at = nowIso();
-  write(state);
 }
 
 export function subscribeMarketplace(onChange: () => void) {

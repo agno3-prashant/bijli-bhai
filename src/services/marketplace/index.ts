@@ -1,6 +1,5 @@
 import type { ApplyElectricianInput, ElectricianRecord, Profile } from "@/domains/auth/types";
 import type {
-  AppNotice,
   BookingOffer,
   BookingRecord,
   BookingView,
@@ -31,8 +30,6 @@ import {
   localListAdminBookings,
   localListElectricians,
   localListMyBookings,
-  localListNotices,
-  localMarkNoticeRead,
   localPendingOffers,
   localProfile,
   localReplaceAreas,
@@ -393,37 +390,4 @@ export async function fetchAreas(electricianId: string) {
 
 export function currentLocalUserId() {
   return getLocalSession()?.userId ?? null;
-}
-
-function asNotices(data: unknown): AppNotice[] {
-  let parsed = data;
-  if (typeof data === "string") {
-    try {
-      parsed = JSON.parse(data);
-    } catch {
-      parsed = [];
-    }
-  }
-  return Array.isArray(parsed) ? (parsed as AppNotice[]) : [];
-}
-
-export async function listNotices(): Promise<AppNotice[]> {
-  if (isLocalMarketplace()) return localListNotices();
-  const { data, error } = await supabase.rpc("list_my_notices");
-  if (error) {
-    if (/could not find the function|schema cache|does not exist|pgrst202|42p01/i.test(error.message)) return [];
-    throw new Error(friendly(error));
-  }
-  return asNotices(data);
-}
-
-export async function markNoticeRead(id: string) {
-  if (isLocalMarketplace()) {
-    localMarkNoticeRead(id);
-    return;
-  }
-  const { error } = await supabase.rpc("mark_notice_read", { p_id: id });
-  if (error && !/could not find the function|schema cache|does not exist|pgrst202/i.test(error.message)) {
-    throw new Error(friendly(error));
-  }
 }
