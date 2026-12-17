@@ -7,7 +7,7 @@ import { comparisonRows, getSolution, solutions } from "@/content/solutions";
 import { getProduct, panelTechnologies, products } from "@/content/products";
 import { useI18n } from "@/lib/i18n";
 import { Seo } from "@/lib/seo";
-import { productEnquiry, whatsappHref } from "@/lib/whatsapp";
+import { openWhatsApp, productEnquiry } from "@/lib/whatsapp";
 
 export function ProductsPage() {
   const { t, lang } = useI18n();
@@ -150,9 +150,9 @@ export function ProductPage() {
           </div>
           <aside className="h-fit border border-black/10 bg-white p-4 sm:p-5">
             <h2 className="font-hind text-xl font-bold">{t({ hi: "इस श्रेणी के लिए पूछें", en: "Ask about this category" })}</h2>
-            <a className="mt-3 inline-flex min-h-11 items-center bg-[#128C7E] px-4 text-sm font-bold text-white" href={whatsappHref(productEnquiry(lang, t(product.title)))} target="_blank" rel="noreferrer">
+            <button type="button" className="mt-3 inline-flex min-h-11 items-center bg-[#128C7E] px-4 text-sm font-bold text-white" onClick={() => openWhatsApp(productEnquiry(lang, t(product.title)))}>
               WhatsApp
-            </a>
+            </button>
             <div className="mt-6">
               <EnquiryForm interestDefault={t(product.title)} />
             </div>
@@ -296,7 +296,7 @@ export function SolutionPage() {
         </div>
         <aside className="border border-black/10 bg-white p-4 sm:p-5">
           <h2 className="font-hind text-xl font-bold">{t({ hi: "इस system के लिए पूछें", en: "Ask about this system" })}</h2>
-          <a className="mt-3 inline-flex min-h-11 items-center bg-mamta-sun px-4 text-sm font-bold text-mamta-navy" href={whatsappHref(productEnquiry(lang, t(solution.title)))} target="_blank" rel="noreferrer">WhatsApp</a>
+          <button type="button" className="mt-3 inline-flex min-h-11 items-center bg-mamta-sun px-4 text-sm font-bold text-mamta-navy" onClick={() => openWhatsApp(productEnquiry(lang, t(solution.title)))}>WhatsApp</button>
           <div className="mt-6">
             <EnquiryForm interestDefault={t(solution.title)} />
           </div>

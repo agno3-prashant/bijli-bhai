@@ -104,6 +104,48 @@ export const faqs: FaqItem[] = [
       en: "Yes, system design and installation can be discussed for a shop, office or commercial roof. The residential subsidy scheme is generally for a home connection. Commercial economics, approvals and size are different. A proposal comes only after a site survey.",
     },
   },
+  {
+    q: { hi: "Net metering क्या होता है?", en: "What is net metering?" },
+    a: {
+      hi: "जहाँ DISCOM अनुमति दे, दिन में बची solar बिजली grid में जा सकती है और bill में credit बन सकता है। नियम, meter और approval DISCOM के हैं। हम कागजों में मदद की बात कर सकते हैं। Approval की गारंटी नहीं।",
+      en: "Where the DISCOM allows it, unused daytime solar can go to the grid and may become a bill credit. The rules, meter and approval belong to the DISCOM. We can help with paperwork. Approval is not guaranteed.",
+    },
+  },
+  {
+    q: { hi: "क्या Website पर जो कीमत दिखे वही अंतिम है?", en: "Is a price on the website the final price?" },
+    a: {
+      hi: "नहीं। इस website पर confirmed brand, model, stock या कीमत नहीं है। Calculator और EMI planner अनुमान हैं। Quotation site survey के बाद बनता है।",
+      en: "No. This website does not confirm a brand, model, stock or price. The calculator and EMI planner are estimates. A quotation comes after a site survey.",
+    },
+  },
+  {
+    q: { hi: "Shadow या गलत दिशा से क्या फर्क पड़ता है?", en: "What difference do shade and direction make?" },
+    a: {
+      hi: "पेड़, टंकी या पड़ोसी की दीवार shadow डाले तो generation घटती है। दिशा और झुकाव भी बदलते हैं। इसलिए छत देखे बिना kW तय नहीं किया जाता।",
+      en: "A tree, tank or a neighbour’s wall can shade the roof and cut generation. Direction and tilt matter too. That is why kW is not fixed without seeing the roof.",
+    },
+  },
+  {
+    q: { hi: "Installation के बाद maintenance कौन देखेगा?", en: "Who looks after maintenance after installation?" },
+    a: {
+      hi: "सफाई, inverter alerts और battery checks की बात AMC enquiry में हो सकती है। AMC की कीमत यहाँ सूचीबद्ध नहीं। Coverage हर callout को शामिल नहीं करती जब तक लिखा न हो।",
+      en: "Cleaning, inverter alerts and battery checks can be discussed as an AMC enquiry. No AMC price is listed here. Coverage does not include every call-out unless it is written down.",
+    },
+  },
+  {
+    q: { hi: "क्या enquiry तुरंत किसी इंसान तक पहुँचती है?", en: "Does an enquiry reach a person immediately?" },
+    a: {
+      hi: "WhatsApp और call सीधे प्रकाशित नंबर पर जाते हैं। Website का form demo में सर्वर पर save नहीं होता। संदेश खुलने से पहले आप उसे पढ़ सकते हैं।",
+      en: "WhatsApp and phone calls go to the published numbers. In this demo the website form is not saved on a server. You can read a message before it opens.",
+    },
+  },
+  {
+    q: { hi: "Kanpur के बाहर भी service मिलती है?", en: "Is there service outside Kanpur?" },
+    a: {
+      hi: "अभी बात Kanpur, Barra, Damodar Nagar, Naubasta और Kanpur South के आसपास की है। दूर का पता site survey से पहले confirm करना होगा।",
+      en: "The conversation today is around Kanpur, Barra, Damodar Nagar, Naubasta and Kanpur South. A farther address has to be confirmed before a site survey.",
+    },
+  },
 ];
 
 export const services: { title: Copy; text: Copy }[] = [

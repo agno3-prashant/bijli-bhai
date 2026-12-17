@@ -6,7 +6,12 @@ export function whatsappHref(message: string) {
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
 
+/** Opens a preview first so a sales demo does not message the client by accident. */
 export function openWhatsApp(message: string) {
+  window.dispatchEvent(new CustomEvent("mamta-wa-preview", { detail: message }));
+}
+
+export function confirmWhatsApp(message: string) {
   window.open(whatsappHref(message), "_blank", "noopener,noreferrer");
 }
 

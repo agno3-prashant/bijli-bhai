@@ -42,6 +42,8 @@ export const business = {
   /** Keep false until the client approves public indexing. */
   allowIndexing: false,
   subsidyPortal: "https://pmsuryaghar.gov.in/",
+  /** Leave empty until the client shares a Google review or Business Profile URL. */
+  googleReviewUrl: "",
   areas: ["Kanpur", "Barra", "Damodar Nagar", "Naubasta", "Kanpur South", "Kanpur Nagar"],
   promo: {
     enabled: false,

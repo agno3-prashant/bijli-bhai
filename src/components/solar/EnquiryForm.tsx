@@ -5,7 +5,7 @@ import { business, telHref } from "@/config/business";
 import { products } from "@/content/products";
 import { services } from "@/content/faq";
 import { useI18n, type Lang } from "@/lib/i18n";
-import { openWhatsApp, whatsappHref } from "@/lib/whatsapp";
+import { openWhatsApp } from "@/lib/whatsapp";
 
 interface EnquiryValues {
   name: string;
@@ -155,9 +155,9 @@ export function EnquiryForm({ interestDefault = "" }: { interestDefault?: string
           </p>
           <pre className="mt-3 whitespace-pre-wrap font-sans text-xs text-mamta-ink">{ready}</pre>
           <div className="mt-3 flex flex-wrap gap-2">
-            <a className="inline-flex min-h-10 items-center bg-[#128C7E] px-3 text-sm font-bold text-white" href={whatsappHref(ready)} target="_blank" rel="noreferrer">
-              {t({ hi: "WhatsApp खोलें", en: "Open WhatsApp" })}
-            </a>
+            <button type="button" className="inline-flex min-h-10 items-center bg-[#128C7E] px-3 text-sm font-bold text-white" onClick={() => openWhatsApp(ready)}>
+              {t({ hi: "WhatsApp संदेश देखें", en: "Preview WhatsApp message" })}
+            </button>
             {preferCall ? (
               <a className="inline-flex min-h-10 items-center border border-mamta-navy px-3 text-sm font-bold" href={telHref(business.phones.primaryTel)}>
                 {t({ hi: "Call करें", en: "Call now" })} {business.phones.primaryDisplay}

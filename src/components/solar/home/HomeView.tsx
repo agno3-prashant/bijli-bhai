@@ -13,6 +13,8 @@ import {
 import { assumptions } from "@/config/assumptions";
 import { business, telHref } from "@/config/business";
 import { Calculator } from "@/components/solar/Calculator";
+import { EmiCalculator } from "@/components/solar/EmiCalculator";
+import { Applications, BeforeAfter, Campaigns, GoogleReviewsPreview, Testimonials } from "@/components/solar/GrowthSections";
 import { EnergyFlow } from "@/components/solar/EnergyFlow";
 import { FaqList } from "@/components/solar/FaqList";
 import { ProductGrid } from "@/components/solar/ProductGrid";
@@ -21,7 +23,7 @@ import { Quiz } from "@/components/solar/Quiz";
 import { calculateSolar } from "@/lib/calculator";
 import { formatINR } from "@/lib/format";
 import { useI18n, type Copy } from "@/lib/i18n";
-import { defaultEnquiry, whatsappHref } from "@/lib/whatsapp";
+import { defaultEnquiry, openWhatsApp } from "@/lib/whatsapp";
 import { solutions } from "@/content/solutions";
 
 const example = calculateSolar({
@@ -49,7 +51,7 @@ export function HomeView() {
       <Hero />
       <Trust />
       <Problem />
-      <section className="bg-panel-grid px-4 py-16 sm:px-6 lg:py-20" aria-labelledby="calc-heading">
+      <section id="calculator" className="bg-panel-grid px-4 py-16 sm:px-6 lg:py-20" aria-labelledby="calc-heading">
         <div className="mx-auto max-w-6xl">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-mamta-green">{t({ hi: "अपना अनुमान", en: "Your estimate" })}</p>
           <h2 id="calc-heading" className="mt-3 max-w-3xl font-hind text-3xl font-bold leading-[1.3] sm:text-4xl">
@@ -66,6 +68,23 @@ export function HomeView() {
           </div>
         </div>
       </section>
+      <section className="px-4 py-16 sm:px-6 lg:py-20" aria-labelledby="emi-heading">
+        <div className="mx-auto max-w-6xl">
+          <h2 id="emi-heading" className="font-hind text-3xl font-bold leading-[1.3] sm:text-4xl">
+            {t({ hi: "Solar का Investment, आसान किस्तों की Planning.", en: "Plan the investment in instalments." })}
+          </h2>
+          <p className="mt-3 max-w-2xl text-mamta-mute">
+            {t({
+              hi: "किस्त का अनुमान। यह बैंक का offer नहीं है और company की तरफ से financing का दावा नहीं।",
+              en: "An instalment estimate. It is not a bank offer, and the company is not claiming to finance it.",
+            })}
+          </p>
+          <div className="mt-8">
+            <EmiCalculator />
+          </div>
+        </div>
+      </section>
+      <Applications />
       <Solutions />
       <section className="px-4 py-16 sm:px-6 lg:py-20" aria-labelledby="products-heading">
         <div className="mx-auto max-w-6xl">
@@ -111,6 +130,10 @@ export function HomeView() {
           </div>
         </div>
       </section>
+      <BeforeAfter />
+      <Testimonials />
+      <GoogleReviewsPreview />
+      <Campaigns />
       <Mounting />
       <Insurance />
       <Why />
@@ -193,7 +216,10 @@ function Hero() {
               </>
             )}
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+          <p className="mt-4 font-hind text-lg font-semibold text-mamta-sun sm:text-xl">
+            {t({ hi: "धूप आपकी, बिजली आपकी, बचत भी आपकी!", en: "Your sunlight, your power, your saving." })}
+          </p>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
             {t({
               hi: "अपने घर, दुकान या Business के लिए सही Solar Solution चुनें। बिजली के बढ़ते खर्च से राहत पाएं और अपनी छत को बनाएं अपनी Power Station.",
               en: "Choose a solar setup that fits your home, shop or business. Ease the rising electricity spend, and let the roof work as your own power station.",
@@ -206,10 +232,10 @@ function Hero() {
             <a href="#calculator" className="inline-flex min-h-12 items-center border border-white/30 px-4 text-sm font-bold">
               {t({ hi: "अपनी बचत Calculate करें", en: "Calculate your saving" })}
             </a>
-            <a href={whatsappHref(defaultEnquiry(lang))} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center gap-2 px-2 text-sm font-semibold text-mamta-sun">
+            <button type="button" onClick={() => openWhatsApp(defaultEnquiry(lang))} className="inline-flex min-h-12 items-center gap-2 px-2 text-sm font-semibold text-mamta-sun">
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               {t({ hi: "WhatsApp पर बात करें", en: "Talk on WhatsApp" })}
-            </a>
+            </button>
           </div>
           <div className="mt-8 border border-white/15 bg-white text-mamta-ink">
             <div className="flex items-center justify-between gap-3 border-b border-black/5 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-mamta-mute">
@@ -574,9 +600,9 @@ function Final({ langHint }: { langHint: "hi" | "en" }) {
             <Phone className="h-4 w-4" aria-hidden="true" />
             {t({ hi: "Call Now", en: "Call now" })}
           </a>
-          <a href={whatsappHref(defaultEnquiry(langHint))} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center border border-white/30 px-4 text-sm font-bold">
+          <button type="button" onClick={() => openWhatsApp(defaultEnquiry(langHint))} className="inline-flex min-h-12 items-center border border-white/30 px-4 text-sm font-bold">
             {t({ hi: "WhatsApp करें", en: "WhatsApp" })}
-          </a>
+          </button>
           <Link to="/contact" className="inline-flex min-h-12 items-center px-2 text-sm font-bold text-mamta-sun">
             {t({ hi: "Site Survey की जानकारी लें", en: "Ask about a site survey" })}
           </Link>

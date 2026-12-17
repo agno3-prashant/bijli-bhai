@@ -14,7 +14,8 @@ import { products } from "@/content/products";
 import { solutions } from "@/content/solutions";
 import { useI18n, type Copy } from "@/lib/i18n";
 import { LocalBusinessJson } from "@/lib/seo";
-import { defaultEnquiry, whatsappHref } from "@/lib/whatsapp";
+import { defaultEnquiry, openWhatsApp } from "@/lib/whatsapp";
+import { WhatsAppPreview } from "@/components/solar/WhatsAppPreview";
 import { SolarMitra } from "@/components/solar/SolarMitra";
 import { cn } from "@/lib/utils";
 
@@ -81,7 +82,7 @@ function Announcement() {
           })}
           <span className="mx-2 text-white/40">|</span>
           {t({
-            hi: "Solar Subsidy की जानकारी के लिए आज ही संपर्क करें",
+            hi: "Solar Subsidy की जानकारी के लिए संपर्क करें",
             en: "Ask today for solar subsidy information",
           })}
         </p>
@@ -220,9 +221,10 @@ function Header() {
           </a>
           <Link
             to="/contact"
-            className="inline-flex min-h-10 items-center bg-mamta-sun px-3 text-sm font-bold text-mamta-navy sm:px-4"
+            className="inline-flex min-h-10 items-center bg-mamta-sun px-2.5 text-xs font-bold text-mamta-navy sm:px-4 sm:text-sm"
           >
-            {t({ hi: "Solar लगवाएं", en: "Get solar" })}
+            <span className="sm:hidden">Solar</span>
+            <span className="hidden sm:inline">{t({ hi: "Solar लगवाएं", en: "Get solar" })}</span>
           </Link>
           <button
             type="button"
@@ -349,6 +351,7 @@ function Footer() {
             })}
           </p>
           <p className="flex flex-wrap gap-4">
+            <Link className="hover:text-white" to="/business-demo">{t({ hi: "Business demo", en: "Business demo" })}</Link>
             <Link className="hover:text-white" to="/privacy-policy">{t({ hi: "Privacy Policy", en: "Privacy Policy" })}</Link>
             <Link className="hover:text-white" to="/terms-and-conditions">{t({ hi: "Terms", en: "Terms" })}</Link>
             <span>{lang === "hi" ? "Kanpur, उत्तर प्रदेश" : "Kanpur, Uttar Pradesh"}</span>
@@ -362,15 +365,14 @@ function Footer() {
 function WhatsAppFloat() {
   const { t, lang } = useI18n();
   return (
-    <a
-      href={whatsappHref(defaultEnquiry(lang))}
-      target="_blank"
-      rel="noreferrer"
+    <button
+      type="button"
+      onClick={() => openWhatsApp(defaultEnquiry(lang))}
       className="fixed bottom-5 right-5 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg lg:inline-flex"
       aria-label={t({ hi: "WhatsApp पर बात करें", en: "Chat on WhatsApp" })}
     >
       <MessageCircle className="h-7 w-7" />
-    </a>
+    </button>
   );
 }
 
@@ -383,10 +385,10 @@ function MobileActionBar() {
           <Phone className="h-4 w-4" aria-hidden="true" />
           {t({ hi: "Call करें", en: "Call" })}
         </a>
-        <a href={whatsappHref(defaultEnquiry(lang))} target="_blank" rel="noreferrer" className="flex min-h-14 flex-col items-center justify-center gap-0.5 bg-[#128C7E] text-[11px] font-bold text-white">
+        <button type="button" onClick={() => openWhatsApp(defaultEnquiry(lang))} className="flex min-h-14 flex-col items-center justify-center gap-0.5 bg-[#128C7E] text-[11px] font-bold text-white">
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           WhatsApp
-        </a>
+        </button>
         <Link to="/contact" className="flex min-h-14 flex-col items-center justify-center gap-0.5 bg-mamta-sun text-[11px] font-bold text-mamta-navy">
           {t({ hi: "Quote पाएं", en: "Get a quote" })}
         </Link>
@@ -410,6 +412,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <main id="main">{children}</main>
       <Footer />
       <WhatsAppFloat />
+      <WhatsAppPreview />
       <SolarMitra />
       <MobileActionBar />
       <LocalBusinessJson />

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { projects } from "@/content/projects";
 import { useI18n } from "@/lib/i18n";
-import { productEnquiry, whatsappHref } from "@/lib/whatsapp";
+import { openWhatsApp, productEnquiry } from "@/lib/whatsapp";
 
 export function ProjectGallery({ showAllLink = false }: { showAllLink?: boolean }) {
   const { t, lang } = useI18n();
@@ -49,14 +49,13 @@ export function ProjectGallery({ showAllLink = false }: { showAllLink?: boolean 
                 <h3 className="mt-1 font-hind text-xl font-bold leading-snug">{t(item.title)}</h3>
                 <p className="mt-1 max-w-xl text-sm leading-relaxed text-mamta-mute">{t(item.caption)}</p>
               </div>
-              <a
+              <button
+                type="button"
                 className="inline-flex min-h-10 items-center border border-mamta-navy px-3 text-sm font-bold text-mamta-navy"
-                href={whatsappHref(productEnquiry(lang, t(item.locality)))}
-                target="_blank"
-                rel="noreferrer"
+                onClick={() => openWhatsApp(productEnquiry(lang, t(item.locality)))}
               >
                 {t({ hi: "इस तरह का सिस्टम पूछें", en: "Ask about a system like this" })}
-              </a>
+              </button>
             </div>
           </article>
         ))}

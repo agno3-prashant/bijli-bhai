@@ -18,6 +18,7 @@ const ProjectsPage = lazy(() => import("./pages/solar/InfoPages").then((m) => ({
 const SubsidyPage = lazy(() => import("./pages/solar/InfoPages").then((m) => ({ default: m.SubsidyPage })));
 const TermsPage = lazy(() => import("./pages/solar/InfoPages").then((m) => ({ default: m.TermsPage })));
 const NotFoundPage = lazy(() => import("./pages/solar/InfoPages").then((m) => ({ default: m.NotFoundPage })));
+const BusinessDemo = lazy(() => import("./pages/solar/BusinessDemo"));
 
 const routerBasename =
   import.meta.env.BASE_URL === "/" ? undefined : import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -42,6 +43,7 @@ const App = () => (
         <Route path="/faq" element={<FaqPage />} />
         <Route path="/privacy-policy" element={<PrivacyPage />} />
         <Route path="/terms-and-conditions" element={<TermsPage />} />
+        <Route path="/business-demo" element={<BusinessDemo />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       </Suspense>

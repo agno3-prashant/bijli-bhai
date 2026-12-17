@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { SiteShell } from "@/components/solar/Chrome";
 import { Calculator } from "@/components/solar/Calculator";
+import { EmiCalculator } from "@/components/solar/EmiCalculator";
 import { EnquiryForm } from "@/components/solar/EnquiryForm";
 import { FaqList } from "@/components/solar/FaqList";
 import { PageHero } from "@/components/solar/PageHero";
@@ -58,6 +59,10 @@ export function CalculatorPage() {
       image="/images/projects/naubasta-rooftop.webp"
     >
       <Calculator variant="page" />
+      <section className="mt-12">
+        <h2 className="font-hind text-2xl font-bold text-mamta-ink">{t({ hi: "EMI planning calculator", en: "EMI planning calculator" })}</h2>
+        <div className="mt-4"><EmiCalculator /></div>
+      </section>
       <section className="mt-10 max-w-3xl space-y-3 text-sm leading-relaxed text-mamta-mute">
         <h2 className="font-hind text-2xl font-bold text-mamta-ink">{t({ hi: "हिसाब में क्या है, क्या नहीं", en: "What the sum includes" })}</h2>
         <p>{t({ hi: "खुद इस्तेमाल हुई units पूरे tariff पर गिनी गई हैं। बची units export rate पर — off-grid में export शून्य है। हर unit को retail rate पर नहीं घटाया गया।", en: "Units you use yourself are counted at the full tariff. The rest use the export rate — zero for off-grid. Not every unit is offset at the retail rate." })}</p>

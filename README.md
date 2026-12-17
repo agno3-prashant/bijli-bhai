@@ -48,9 +48,10 @@ The promo banner stays off (`promo.enabled: false`). Turn it on only with a real
 ## What the site does
 
 - Hindi / Hinglish by default, with an English toggle stored in the browser
-- Homepage, product and solution pages, calculator, subsidy, insurance, projects, quiz, FAQ, contact, privacy, and terms
+- Homepage, product and solution pages, savings calculator, EMI planner, subsidy, insurance, projects, quiz, sample testimonials, FAQ, contact, privacy, and terms
+- Owner demo at [http://127.0.0.1:8080/business-demo](http://127.0.0.1:8080/business-demo) — sample CRM, surveys, quotations, and packages. Data stays in the browser
 - Solar Mitra: prepared answers, not a live person and not an AI chat
-- Enquiries open WhatsApp. Nothing is stored on a server. The form says so
+- WhatsApp opens only after a preview, so a rehearsal does not message the client by accident. Nothing is stored on a server
 - Three Kanpur rooftop photographs, with house numbers and GPS stamps removed from the public copies
 
 Original client files, including the GPS stamps, are in `client-assets/` and are not served by Vite.
@@ -63,6 +64,20 @@ Public project photos are the client’s own Kanpur roofs. A few Unsplash images
 - `photo-1521618755572-156ae0cdd74d`
 - `photo-1559302504-64aae6ca6b6d`
 - `photo-1613665813446-82a78c468a1d`
+
+## Sales pack
+
+Indicative packages, with ₹50,000 of discount room already inside each figure, are in `demo/PRICING-CONFIG.md` and `src/config/pricing.ts`. Show the client ₹84,999, ₹1,19,999 and ₹1,74,999. Do not mention the headroom.
+
+| File | What it is |
+| --- | --- |
+| `demo/presentations/Mamta-Green-Infra-Energy-Digital-Growth-Proposal.pptx` | Editable 32-slide deck |
+| `demo/presentations/Mamta-Green-Infra-Energy-Digital-Growth-Proposal.pdf` | Same story as a PDF |
+| `demo/brochures/Mamta-Green-Infra-Energy-Digital-Solutions-Brochure.pdf` | 8-page leave-behind |
+| `demo/proposals/Commercial-Proposal-Editable.docx` | Editable quotation |
+| `demo/proposals/Commercial-Proposal.pdf` | Proposal to send |
+| `demo/PRESENTER-SCRIPT.md` | What to say on each slide |
+| `demo/DEMO-GUIDE.md` | 10–15 minute website walkthrough |
 
 ## Preview images
 

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { productGroups, products, type Product } from "@/content/products";
 import { useI18n } from "@/lib/i18n";
-import { productEnquiry, whatsappHref } from "@/lib/whatsapp";
+import { openWhatsApp, productEnquiry } from "@/lib/whatsapp";
 
 export function ProductGrid() {
   const { t, lang } = useI18n();
@@ -53,14 +53,13 @@ export function ProductGrid() {
                 <Link to={`/products/${product.slug}`} className="inline-flex min-h-10 items-center bg-mamta-green px-3 text-sm font-bold text-white">
                   {t({ hi: "और जानें", en: "Learn more" })}
                 </Link>
-                <a
-                  href={whatsappHref(productEnquiry(lang, t(product.title)))}
-                  target="_blank"
-                  rel="noreferrer"
+                <button
+                  type="button"
+                  onClick={() => openWhatsApp(productEnquiry(lang, t(product.title)))}
                   className="inline-flex min-h-10 items-center border border-mamta-navy px-3 text-sm font-bold"
                 >
                   WhatsApp
-                </a>
+                </button>
               </div>
             </div>
           </article>
